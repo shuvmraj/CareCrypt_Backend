@@ -1,0 +1,743 @@
+{
+  "info": {
+    "name": "CareCrypt API",
+    "description": "Complete API collection for CareCrypt Medical History Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "patientToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "doctorToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"patient\",\n  \"userData\": {\n    \"personalInfo\": {\n      \"firstName\": \"John\",\n      \"lastName\": \"Doe\",\n      \"dateOfBirth\": \"1990-01-01\",\n      \"gender\": \"male\",\n      \"phone\": \"9876543210\",\n      \"address\": {\n        \"street\": \"123 Main St\",\n        \"city\": \"Mumbai\",\n        \"state\": \"Maharashtra\",\n        \"zipCode\": \"400001\"\n      },\n      \"emergencyContact\": {\n        \"name\": \"Jane Doe\",\n        \"relationship\": \"Spouse\",\n        \"phone\": \"9876543211\"\n      }\n    },\n    \"medicalInfo\": {\n      \"bloodGroup\": \"O+\",\n      \"height\": 175,\n      \"weight\": 70,\n      \"allergies\": [\"Peanuts\"],\n      \"chronicConditions\": [\"Diabetes\"]\n    },\n    \"identification\": {\n      \"aadharNumber\": \"123456789012\"\n    }\n  }\n}"
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Register Doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"doctor\",\n  \"userData\": {\n    \"personalInfo\": {\n      \"firstName\": \"Dr. Jane\",\n      \"lastName\": \"Smith\",\n      \"phone\": \"9876543211\",\n      \"address\": {\n        \"street\": \"456 Medical St\",\n        \"city\": \"Mumbai\",\n        \"state\": \"Maharashtra\",\n        \"zipCode\": \"400002\"\n      }\n    },\n    \"professionalInfo\": {\n      \"licenseNumber\": \"MH123456\",\n      \"specialization\": \"Cardiology\",\n      \"experience\": 10,\n      \"qualifications\": [\"MBBS\", \"MD\"],\n      \"hospital\": {\n        \"name\": \"City Hospital\",\n        \"address\": \"789 Hospital Ave\",\n        \"phone\": \"9876543212\"\n      },\n      \"consultationFee\": 500\n    },\n    \"identification\": {\n      \"aadharNumber\": \"123456789013\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Register Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"admin\",\n  \"userData\": {\n    \"personalInfo\": {\n      \"firstName\": \"Admin\",\n      \"lastName\": \"User\",\n      \"phone\": \"9876543214\"\n    },\n    \"adminType\": \"super_admin\",\n    \"permissions\": {\n      \"userManagement\": true,\n      \"doctorVerification\": true,\n      \"patientDataAccess\": true,\n      \"systemSettings\": true\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login Patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": "if (pm.response.code === 200) {\n    const response = pm.response.json();\n    if (response.data && response.data.token) {\n        pm.collectionVariables.set('patientToken', response.data.token);\n    }\n}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": "if (pm.response.code === 200) {\n    const response = pm.response.json();\n    if (response.data && response.data.token) {\n        pm.collectionVariables.set('doctorToken', response.data.token);\n    }\n}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": "if (pm.response.code === 200) {\n    const response = pm.response.json();\n    if (response.data && response.data.token) {\n        pm.collectionVariables.set('adminToken', response.data.token);\n    }\n}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{patientToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patient Routes",
+      "item": [
+        {
+          "name": "Get Patient Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{patientToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["patients", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Patient Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{patientToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personalInfo\": {\n    \"firstName\": \"John Updated\",\n    \"lastName\": \"Doe Updated\"\n  },\n  \"medicalInfo\": {\n    \"bloodGroup\": \"O+\",\n    \"height\": 180,\n    \"weight\": 75,\n    \"allergies\": [\"Peanuts\", \"Shellfish\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/patients/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["patients", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Get Medical Records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{patientToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/medical-records?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["patients", "medical-records"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Prescriptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{patientToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/prescriptions?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["patients", "prescriptions"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctor Routes",
+      "item": [
+        {
+          "name": "Get Doctor Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctorToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/doctors/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["doctors", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Doctor Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personalInfo\": {\n    \"firstName\": \"Dr. Jane Updated\",\n    \"lastName\": \"Smith Updated\"\n  },\n  \"professionalInfo\": {\n    \"specialization\": \"Cardiology\",\n    \"experience\": 12,\n    \"consultationFee\": 600\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/doctors/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["doctors", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Search Patients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctorToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/search?aadhar=123456789012",
+              "host": ["{{baseUrl}}"],
+              "path": ["patients", "search"],
+              "query": [
+                {
+                  "key": "aadhar",
+                  "value": "123456789012"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Patient by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctorToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/PATIENT_ID_HERE",
+              "host": ["{{baseUrl}}"],
+              "path": ["patients", "PATIENT_ID_HERE"]
+            }
+          }
+        },
+        {
+          "name": "Create Medical Record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"PATIENT_ID_HERE\",\n  \"recordType\": \"consultation\",\n  \"title\": \"Regular Checkup\",\n  \"description\": \"Patient came for regular health checkup\",\n  \"diagnosis\": {\n    \"primary\": \"Hypertension\",\n    \"secondary\": [\"High Blood Pressure\"]\n  },\n  \"symptoms\": [\"Headache\", \"Dizziness\"],\n  \"vitalSigns\": {\n    \"bloodPressure\": {\n      \"systolic\": 140,\n      \"diastolic\": 90\n    },\n    \"heartRate\": 85,\n    \"temperature\": 98.6\n  },\n  \"treatment\": {\n    \"medications\": [\n      {\n        \"name\": \"Amlodipine\",\n        \"dosage\": \"5mg\",\n        \"frequency\": \"Once daily\",\n        \"duration\": \"30 days\"\n      }\n    ],\n    \"recommendations\": [\"Reduce salt intake\", \"Regular exercise\"]\n  },\n  \"visitDate\": \"2024-01-15T10:00:00Z\",\n  \"location\": {\n    \"hospital\": \"City Hospital\",\n    \"department\": \"Cardiology\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/doctors/medical-records",
+              "host": ["{{baseUrl}}"],
+              "path": ["doctors", "medical-records"]
+            }
+          }
+        },
+        {
+          "name": "Get Medical Records Created by Doctor",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctorToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/doctors/medical-records?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["doctors", "medical-records"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Prescription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"PATIENT_ID_HERE\",\n  \"medications\": [\n    {\n      \"name\": \"Amlodipine\",\n      \"dosage\": \"5mg\",\n      \"frequency\": \"Once daily\",\n      \"duration\": \"30 days\",\n      \"quantity\": 30,\n      \"instructions\": \"Take with food\"\n    }\n  ],\n  \"diagnosis\": {\n    \"primary\": \"Hypertension\"\n  },\n  \"instructions\": {\n    \"general\": \"Take medication as prescribed\",\n    \"dietary\": \"Low salt diet\",\n    \"lifestyle\": \"Regular exercise, stress management\"\n  },\n  \"validityPeriod\": {\n    \"startDate\": \"2024-01-15T00:00:00Z\",\n    \"endDate\": \"2024-02-15T00:00:00Z\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/doctors/prescriptions",
+              "host": ["{{baseUrl}}"],
+              "path": ["doctors", "prescriptions"]
+            }
+          }
+        },
+        {
+          "name": "Get Prescriptions Created by Doctor",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctorToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/doctors/prescriptions?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["doctors", "prescriptions"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Patient Medical History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctorToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/doctors/patients/PATIENT_ID_HERE/medical-history",
+              "host": ["{{baseUrl}}"],
+              "path": ["doctors", "patients", "PATIENT_ID_HERE", "medical-history"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Routes",
+      "item": [
+        {
+          "name": "Get Admin Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "users"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Patients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/patients?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "patients"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Doctors",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/doctors?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "doctors"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Verify Doctor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/doctors/DOCTOR_ID_HERE/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "doctors", "DOCTOR_ID_HERE", "verify"]
+            }
+          }
+        },
+        {
+          "name": "Verify Patient",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/patients/PATIENT_ID_HERE/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "patients", "PATIENT_ID_HERE", "verify"]
+            }
+          }
+        },
+        {
+          "name": "Deactivate User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users/USER_ID_HERE/deactivate",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "users", "USER_ID_HERE", "deactivate"]
+            }
+          }
+        },
+        {
+          "name": "Activate User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users/USER_ID_HERE/activate",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "users", "USER_ID_HERE", "activate"]
+            }
+          }
+        },
+        {
+          "name": "Get System Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/statistics",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "statistics"]
+            }
+          }
+        },
+        {
+          "name": "Search Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/search?query=john&role=patient",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "john"
+                },
+                {
+                  "key": "role",
+                  "value": "patient"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "API Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
